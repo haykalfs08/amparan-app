@@ -1,0 +1,6 @@
+{
+  "name": "AMPARAN",
+  "description": "Aplikasi Manajemen Pembukuan dan Anggaran Warga - Platform transparansi keuangan kas RT/RW dengan laporan AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "AMPARAN",
+  "short_name": "Amparan",
+  "description": "Aplikasi Manajemen Pembukuan dan Anggaran Warga",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#059669",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'><rect width='192' height='192' fill='%23059669'/><text x='96' y='120' font-family='sans-serif' font-weight='bold' font-size='96' text-anchor='middle' fill='white'>A</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'><rect width='512' height='512' fill='%23059669'/><text x='256' y='320' font-family='sans-serif' font-weight='bold' font-size='256' text-anchor='middle' fill='white'>A</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-amparan-primary: #10b981; 
+  --color-amparan-primary-dark: #059669; 
+  --color-amparan-surface: rgba(255, 255, 255, 0.5);
+  --color-amparan-background: #f8fafc; 
+  --color-amparan-accent: #38bdf8; 
+
+  --shadow-sm: 4px 4px 8px rgba(0,0,0,0.04), -4px -4px 8px rgba(255,255,255,0.92);
+  --shadow: 6px 6px 14px rgba(0,0,0,0.05), -6px -6px 14px rgba(255,255,255,0.92);
+  --shadow-md: 8px 8px 18px rgba(0,0,0,0.06), -8px -8px 18px rgba(255,255,255,0.92);
+  --shadow-lg: 10px 10px 22px rgba(0,0,0,0.07), -10px -10px 22px rgba(255,255,255,0.92);
+  --shadow-xl: 14px 14px 28px rgba(0,0,0,0.08), -14px -14px 28px rgba(255,255,255,0.95);
+  --shadow-2xl: 18px 18px 36px rgba(0,0,0,0.09), -18px -18px 36px rgba(255,255,255,0.95);
+  --shadow-inner: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.95);
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-[#f8fafc]/90 backdrop-blur-xl border border-white/60;
+    box-shadow: 
+      10px 10px 20px rgba(0,0,0,0.08),
+      -10px -10px 20px rgba(255,255,255,0.92),
+      inset 4px 4px 8px rgba(0,0,0,0.02),
+      inset -4px -4px 8px rgba(255,255,255,0.5);
+  }
+  .float-shadow {
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .float-shadow:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 
+      12px 12px 24px rgba(0,0,0,0.12),
+      -12px -12px 24px rgba(255,255,255,1),
+      inset 4px 4px 8px rgba(0,0,0,0.03),
+      inset -4px -4px 8px rgba(255,255,255,0.8);
+    border-color: rgba(255,255,255,0.9);
+  }
+  .inner-glow {
+    box-shadow: 
+      inset 4px 4px 8px rgba(0,0,0,0.06),
+      inset -4px -4px 8px rgba(255,255,255,0.95);
+  }
+}
+
+/* =========================================================
+   AMPARAN PREMIUM EFFECT SYSTEM
+   Luxury Fintech Glassmorphism (Light Theme)
+========================================================= */
+
+:root {
+  --primary: #0ea5e9;
+  --primary-dark: #0284c7;
+  --bg: #f8fafc;
+  --text: #334155;
+  --muted: #64748b;
+}
+
+body {
+  @apply selection:bg-sky-200 selection:text-sky-900 bg-[#f8fafc] text-slate-700 select-none;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background:
+    radial-gradient(circle at top 15% left 15%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at bottom 20% right 15%, rgba(167, 139, 250, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at top 60% right 20%, rgba(45, 212, 191, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.9) 0%, transparent 80%),
+    #f8fafc;
+
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   FLOATING GLASS CARD
+========================================================= */
+
+.floating-card {
+  position: relative;
+  background: #f8fafc;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  box-shadow:
+    10px 10px 20px rgba(0,0,0,0.08),
+    -10px -10px 20px rgba(255,255,255,0.92),
+    inset 4px 4px 8px rgba(0,0,0,0.06),
+    inset -4px -4px 8px rgba(255,255,255,0.95);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.floating-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+  z-index: 10;
+  opacity: 0.8;
+  transition: opacity 0.4s ease;
+}
+
+.floating-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow:
+    14px 14px 28px rgba(0,0,0,0.1),
+    -14px -14px 28px rgba(255, 255, 255, 0.95),
+    inset 4px 4px 8px rgba(0,0,0,0.08),
+    inset -4px -4px 8px rgba(255,255,255,1);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+.floating-card:hover::before {
+  opacity: 1;
+}
+
+/* =========================================================
+   NEON GLASS
+========================================================= */
+
+.neon-glass {
+  position: relative;
+  background: #f8fafc;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    10px 10px 20px rgba(0,0,0,0.08),
+    -10px -10px 20px rgba(255,255,255,0.92),
+    inset 4px 4px 8px rgba(0,0,0,0.06),
+    inset -4px -4px 8px rgba(255,255,255,0.95);
+}
+
+.neon-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+/* =========================================================
+   PREMIUM BUTTON
+========================================================= */
+
+.btn-premium {
+  position: relative;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: white;
+  border-radius: 16px;
+  padding: 14px 22px;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.4);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow:
+    4px 4px 10px rgba(129, 140, 248, 0.25),
+    -4px -4px 10px rgba(255,255,255,0.95),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    8px 8px 16px rgba(129, 140, 248, 0.35),
+    -8px -8px 16px rgba(255, 255, 255, 1),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.6),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+}
+
+/* =========================================================
+   GLASS INPUT
+========================================================= */
+
+.input-glass {
+  width: 100%;
+  background: #f8fafc;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 14px 18px;
+  color: #334155;
+  transition: all 0.3s ease;
+  box-shadow:
+    inset 4px 4px 8px rgba(0, 0, 0, 0.04),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.9),
+    2px 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.input-glass:focus {
+  outline: none;
+  border-color: rgba(99, 102, 241, 0.4);
+  background: #f8fafc;
+  box-shadow:
+    inset 6px 6px 12px rgba(0, 0, 0, 0.08),
+    inset -6px -6px 12px rgba(255, 255, 255, 1),
+    0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+.input-glass::placeholder {
+  color: #64748b;
+}
+
+/* =========================================================
+   FLOATING NAVBAR
+========================================================= */
+
+.glass-navbar {
+  background: #f8fafc;
+  backdrop-filter: blur(28px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 
+    8px 8px 18px rgba(0,0,0,0.06),
+    -10px -10px 20px rgba(255,255,255,0.92);
+}
+
+/* =========================================================
+   GLASS SIDEBAR
+========================================================= */
+
+.glass-sidebar {
+  background: #f8fafc;
+  backdrop-filter: blur(28px);
+  border-right: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 
+    8px 8px 18px rgba(0,0,0,0.06),
+    -10px -10px 20px rgba(255,255,255,0.92);
+}
+
+/* =========================================================
+   FLOATING TABLE
+========================================================= */
+
+.glass-table {
+  background: #f8fafc;
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.8);
+  overflow: hidden;
+  box-shadow:
+    10px 10px 20px rgba(0,0,0,0.08),
+    -10px -10px 20px rgba(255,255,255,0.92),
+    inset 4px 4px 8px rgba(0,0,0,0.06),
+    inset -4px -4px 8px rgba(255,255,255,0.95);
+}
+
+.glass-table tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.glass-table tr:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* =========================================================
+   PREMIUM SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+

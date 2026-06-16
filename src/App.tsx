@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import { Home, List, PieChart, LogOut, BarChart3, Plus, Search, UserCog, HeartHandshake } from "lucide-react";
 import { cn } from "./lib/utils";
+import { supabase } from "./lib/supabase";
 
 import DashboardPage from "./pages/DashboardPage";
 import KasManagementPage from "./pages/KasManagementPage";
@@ -229,12 +230,15 @@ export default function App() {
     checkAuth();
   }, []);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("activeRole");
     setUser(null);
     setActiveRole(null);
+    try {
+      await supabase.auth.signOut();
+    } catch(e) {}
   };
 
   const handleSelectRole = (role: string) => {

@@ -75,8 +75,10 @@ export default function KasManagementPage() {
       setAmount("");
       setDesc("");
       fetchTransactions();
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
+      const errMsg = e.message || e.error_description || JSON.stringify(e);
+      alert("Gagal menambahkan kas. Error: " + errMsg);
     }
   };
 

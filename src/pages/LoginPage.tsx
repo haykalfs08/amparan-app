@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, Mail, Lock, HeartHandshake, ArrowRight, Eye, EyeOff } from "lucide-react";
 
+import { supabase } from "../lib/supabase";
+
 export default function LoginPage({ onLogin }: { onLogin: (user: any) => void }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -15,19 +17,43 @@ export default function LoginPage({ onLogin }: { onLogin: (user: any) => void })
     setLoading(true);
 
     try {
-      // Simulate network request
-      await new Promise(resolve => setTimeout(resolve, 600));
-
-      const isBendahara = username === "bendahara" && password === "bendahara123";
-      const isAdmin = username === "admin" && password === "admin123";
-
-      if (isBendahara || isAdmin) {
-        const user = { username: username, name: isAdmin ? "Administrator Utama" : "Bendahara Warga" };
+      // 1. Mode View Only
+      if (username === "amparan" && password === "warga123") {
+        const user = { username: "amparan", name: "Warga Amparan", role: "viewer" };
         localStorage.setItem("user", JSON.stringify(user));
         onLogin(user);
-      } else {
-        throw new Error("Username atau password salah");
+        setLoading(false);
+        return;
       }
+
+      // 2. Supabase Auth (Otomatis konversi username ke email jika belum ada @)
+      let emailToLogin = username.trim();
+      if (!emailToLogin.includes("@")) {
+         if (emailToLogin.toLowerCase() === "bendahara") emailToLogin = "bendaharaamparan@gmail.com";
+         else if (emailToLogin.toLowerCase() === "admin") emailToLogin = "admin@amparan.com";
+         else emailToLogin = `${emailToLogin}@gmail.com`; // Fallback
+      }
+
+      const { data, error: authError } = await supabase.auth.signInWithPassword({
+        email: emailToLogin,
+        password: password,
+      });
+
+      if (authError) {
+        throw new Error(`Gagal login untuk ${emailToLogin}. Pastikan Email dan Password benar ("${authError.message}").`);
+      }
+
+      // Berhasil login melalui Supabase Auth
+      const user = { 
+        username: emailToLogin, 
+        name: emailToLogin.split('@')[0].toUpperCase(),
+        role: "admin",
+        email: data.user?.email
+      };
+      
+      localStorage.setItem("user", JSON.stringify(user));
+      onLogin(user);
+      
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -105,7 +131,7 @@ export default function LoginPage({ onLogin }: { onLogin: (user: any) => void })
             </AnimatePresence>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-1">Username</label>
+              <label className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-1">Email / Username</label>
               <div className="relative group">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none group-focus-within:text-sky-500 transition-colors">
                   <Mail className="text-slate-500 group-focus-within:text-sky-500" size={18} />
@@ -115,7 +141,7 @@ export default function LoginPage({ onLogin }: { onLogin: (user: any) => void })
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="w-full pl-11 pr-4 py-3.5 glass/50 border border-slate-200/60 rounded-2xl focus:border-sky-500 focus:ring-4 focus:ring-sky-500/10 transition-all text-slate-700 font-medium"
-                  placeholder="Masukkan username"
+                  placeholder="Masukkan email terdaftar"
                   required
                 />
               </div>

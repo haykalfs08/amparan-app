@@ -11,11 +11,27 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
+      window.onerror = function(message, source, lineno, colno, error) {
+        if (!document.getElementById('root').innerHTML) {
+          document.body.innerHTML += '<div style="color:red;padding:20px;z-index:9999;position:relative;">Error: ' + message + '</div>';
+        }
+      };
+      
+      // Hapus service worker untuk mengatasi blank page di mobile
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(error => {
-            console.log('SW registration failed: ', error);
-          });
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for(let registration of registrations) {
+            registration.unregister();
+          }
+        });
+      }
+      
+      // Bersihkan cache aplikasi secara manual
+      if ('caches' in window) {
+        caches.keys().then((names) => {
+          for (let name of names) {
+            caches.delete(name);
+          }
         });
       }
     </script>
